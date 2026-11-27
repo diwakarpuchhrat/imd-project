@@ -1,0 +1,38 @@
+{
+  "name": "trajectory-guard",
+  "displayName": "Trajectory Guard",
+  "description": "Captures workspace changes, scores Copilot edit trajectories, and supports rollback of recent change groups.",
+  "version": "0.4.0",
+  "publisher": "local",
+  "engines": { "vscode": "^1.85.0" },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Snapshots workspace edits in Restricted Mode. Copilot hooks are written only after the workspace is trusted."
+    }
+  },
+  "categories": ["Other"],
+  "activationEvents": ["*"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "trajectoryGuard.rollbackLast", "title": "Trajectory Guard: Roll Back Last Change Group" },
+      { "command": "trajectoryGuard.rollbackPrevious", "title": "Trajectory Guard: Roll Back Previous Change Group" },
+      { "command": "trajectoryGuard.showHistory", "title": "Trajectory Guard: Show Change History" },
+      { "command": "trajectoryGuard.toggleProtection", "title": "Trajectory Guard: Toggle Burst Auto-Restore" },
+      { "command": "trajectoryGuard.checkpoint", "title": "Trajectory Guard: Create Checkpoint" },
+      { "command": "trajectoryGuard.installCopilotGuard", "title": "Trajectory Guard: Install Copilot Pre-Tool Guard" },
+      { "command": "trajectoryGuard.startArithmeticDemo", "title": "Trajectory Guard: Start Arithmetic Checkpoint Demo" },
+      { "command": "trajectoryGuard.stopArithmeticDemo", "title": "Trajectory Guard: Stop Arithmetic Checkpoint Demo" }
+    ],
+    "configuration": {
+      "title": "Trajectory Guard",
+      "properties": {
+        "trajectoryGuard.autoRestoreLargeBursts": { "type": "boolean", "default": false, "description": "Automatically restore a change group that crosses the large-change threshold. This can discard legitimate work." },
+        "trajectoryGuard.largeChangeFileCount": { "type": "number", "default": 12, "minimum": 2, "description": "Number of distinct files in one burst that marks it as large." },
+        "trajectoryGuard.groupingWindowMs": { "type": "number", "default": 1800, "minimum": 250, "maximum": 10000, "description": "Idle time that separates external edits into change groups." },
+        "trajectoryGuard.maxTrackedFileBytes": { "type": "number", "default": 1048576, "minimum": 4096, "description": "Maximum file size to keep in rollback history." }
+      }
+    }
+  }
+}

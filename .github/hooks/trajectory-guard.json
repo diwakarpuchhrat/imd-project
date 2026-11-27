@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "command": "node .trajectory-guard/copilot-reset.cjs",
+        "timeoutSec": 4
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "command": "node .trajectory-guard/copilot-guard.cjs",
+        "timeoutSec": 4
+      }
+    ]
+  }
+}
